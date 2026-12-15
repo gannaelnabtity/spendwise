@@ -14,14 +14,42 @@ function Categories() {
       const response = await API.get("/categories");
       setCategories(response.data);
     } catch (err) {
-      setError("Could not load categories.");
+      setError(
+        err.response?.data?.message || "Could not load categories."
+      );
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchCategories();
+    let isMounted = true;
+
+    const loadCategories = async () => {
+      try {
+        const response = await API.get("/categories");
+
+        if (isMounted) {
+          setCategories(response.data);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            err.response?.data?.message || "Could not load categories."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadCategories();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const handleAdd = async (e) => {
@@ -31,7 +59,7 @@ function Categories() {
     try {
       await API.post("/categories", { name });
       setName("");
-      fetchCategories();
+      await fetchCategories();
     } catch (err) {
       setError(
         err.response?.data?.message || "Could not add category."
@@ -48,7 +76,7 @@ function Categories() {
       await API.put(`/categories/${category._id}`, {
         name: newName.trim(),
       });
-      fetchCategories();
+      await fetchCategories();
     } catch (err) {
       setError(
         err.response?.data?.message || "Could not update category."
@@ -63,9 +91,11 @@ function Categories() {
 
     try {
       await API.delete(`/categories/${id}`);
-      fetchCategories();
+      await fetchCategories();
     } catch (err) {
-      setError("Could not delete category.");
+      setError(
+        err.response?.data?.message || "Could not delete category."
+      );
     }
   };
 
@@ -82,6 +112,7 @@ function Categories() {
           onChange={(e) => setName(e.target.value)}
           required
         />
+
         <button type="submit">Add Category</button>
       </form>
 
@@ -96,10 +127,12 @@ function Categories() {
           {categories.map((category) => (
             <div className="category-item" key={category._id}>
               <span>{category.name}</span>
+
               <div>
                 <button onClick={() => handleEdit(category)}>
                   Edit
                 </button>
+
                 <button onClick={() => handleDelete(category._id)}>
                   Delete
                 </button>

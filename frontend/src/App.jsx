@@ -1,4 +1,4 @@
-import "./App.css";
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useContext } from "react";
 
@@ -8,7 +8,7 @@ import Dashboard from "./pages/dashboard.jsx";
 import Categories from "./pages/Categories.jsx";
 import Expenses from "./pages/Expenses.jsx";
 
-import { AuthContext } from "./context/AuthContext.jsx";
+import { AuthContext } from "./context/AuthContext.js";
 import "./App.css";
 
 function ProtectedRoute({ children }) {
@@ -22,7 +22,9 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
+
         <Route path="/login" element={<Login />} />
+
         <Route path="/register" element={<Register />} />
 
         <Route
