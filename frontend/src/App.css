@@ -1,0 +1,306 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f7f4;
+  color: #263b35;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  background: #176b52;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #12543f;
+}
+
+a {
+  color: #176b52;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* LOGIN AND REGISTER */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #e8f5f0, #f4f7f6);
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px 38px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.auth-form .auth-title {
+  display: block;
+  width: 100%;
+  font-size: 32px;
+  line-height: 1.3;
+  color: #176b52;
+  margin-bottom: 12px;
+  white-space: normal;
+}
+
+.auth-form > p {
+  color: #6b7280;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+.auth-form label {
+  display: block;
+  text-align: left;
+  font-weight: bold;
+  margin: 15px 0 8px;
+}
+
+.auth-form input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: #263b35;
+  font-size: 14px;
+}
+
+.auth-form button {
+  width: 100%;
+  margin-top: 22px;
+  height: 46px;
+}
+
+.auth-form .auth-switch {
+  margin-top: 18px;
+  margin-bottom: 0;
+  color: #6b7280;
+}
+
+.error-message {
+  color: #dc2626 !important;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  min-height: 100vh;
+}
+
+.dashboard header {
+  background: white;
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.dashboard header h1 {
+  color: #176b52;
+  font-size: 38px;
+}
+
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dashboard main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 45px 25px;
+}
+
+.dashboard main > h2 {
+  margin-bottom: 12px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin: 30px 0;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #6b7280;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #176b52;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* EXPENSES AND CATEGORIES */
+
+.page-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 45px auto;
+  padding: 40px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.page-container h1 {
+  color: #176b52;
+  font-size: 38px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.page-container h2,
+.page-container h3,
+.page-container p,
+.page-container label,
+.page-container strong {
+  color: #263b35;
+}
+
+.page-container > a {
+  display: block;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.expense-form {
+  margin: 25px 0;
+  padding: 25px;
+  background: #f4f7f6;
+  border-radius: 12px;
+}
+
+.expense-form label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 8px;
+}
+
+.expense-form input,
+.expense-form select,
+.category-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: #263b35;
+  margin-bottom: 12px;
+}
+
+.expense-form button {
+  margin: 10px 8px 0 0;
+}
+
+.category-form {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.category-form input {
+  flex: 1;
+}
+
+.category-list,
+.expense-list {
+  display: grid;
+  gap: 15px;
+}
+
+.category-item,
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: #f4f7f6;
+  border-radius: 12px;
+}
+
+.expense-item h3 {
+  color: #176b52;
+  margin-bottom: 8px;
+}
+
+.expense-item p {
+  margin: 5px 0;
+  color: #6b7280;
+}
+
+.expense-item strong {
+  display: block;
+  color: #176b52;
+  margin-top: 8px;
+}
+
+.category-item button,
+.expense-item button {
+  margin-left: 8px;
+}
+
+@media (max-width: 650px) {
+  .dashboard header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .dashboard-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-container {
+    width: 94%;
+    margin: 15px auto;
+    padding: 22px;
+  }
+
+  .category-form,
+  .category-item,
+  .expense-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .auth-form {
+    padding: 30px 24px;
+  }
+}
