@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
-import { AuthContext } from "./AuthContext.js";
+
+import { createContext, useState, useEffect } from "react";
 import API from "../services/api";
 
-
+export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(
@@ -16,6 +16,8 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (token) {
       API.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    } else {
+      delete API.defaults.headers.common["Authorization"];
     }
   }, [token]);
 
@@ -51,7 +53,6 @@ export function AuthProvider({ children }) {
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-
     delete API.defaults.headers.common["Authorization"];
 
     setToken(null);
