@@ -276,11 +276,11 @@ JWT_SECRET=your_jwt_secret
 - Backend: http://localhost:3000
 - API Health Check: http://localhost:3000/api/health
 
-## 8. Deployed Application URLs
+## 9. Deployed Application URLs
 
 - **Frontend:** https://spendwise-ten-puce.vercel.app
 - **Backend:** https://spendwisee-26b7.onrender.com
 - **API Health Check:** https://spendwisee-26b7.onrender.com/api/health
 
-## 9. Team Project
+## 10. Team Project
 SpendWise was developed as a team project using the MERN stack.
